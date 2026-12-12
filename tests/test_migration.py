@@ -139,6 +139,30 @@ def test_two_processes_may_open_an_old_registry_at_once(tmp_path: Path) -> None:
     assert problems == []
 
 
+def test_opening_waits_for_a_process_that_is_writing(tmp_path: Path) -> None:
+    """SQLite answers "locked" at once to a change of journal mode, whatever the busy timeout."""
+    database = old_registry(tmp_path / "old", 4)
+    other = sqlite3.connect(database, isolation_level=None, check_same_thread=False)
+    other.execute("BEGIN IMMEDIATE")
+    release = threading.Timer(0.3, other.execute, ["COMMIT"])
+    release.start()
+    with Registry.open(tmp_path / "old", clock=ManualClock(LATER)) as reg:
+        assert reg.verify_log().ok
+    release.join()
+    other.close()
+
+
+def test_opening_gives_up_when_the_lock_stays(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("revcite.store.BUSY_SECONDS", 0)
+    other = sqlite3.connect(old_registry(tmp_path / "old", 4), isolation_level=None)
+    other.execute("BEGIN IMMEDIATE")
+    with pytest.raises(sqlite3.OperationalError, match="locked"):
+        Registry.open(tmp_path / "old", clock=ManualClock(LATER))
+    other.close()
+
+
 def test_an_unknown_fingerprint_is_still_refused(tmp_path: Path) -> None:
     database = old_registry(tmp_path / "old", 4)
     conn = sqlite3.connect(database)
