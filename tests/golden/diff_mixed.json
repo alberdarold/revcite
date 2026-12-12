@@ -1,0 +1,181 @@
+{
+  "namespace": "kb",
+  "doc_id": "manual",
+  "old": {
+    "seq": 1,
+    "label": "Rev.A"
+  },
+  "new": {
+    "seq": 2,
+    "label": "Rev.B"
+  },
+  "store": "text",
+  "counts": {
+    "unchanged": 3,
+    "changed": 2,
+    "moved": 0,
+    "added": 1,
+    "removed": 1
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "changed"
+    },
+    {
+      "page": 2,
+      "kind": "unchanged"
+    },
+    {
+      "page": 3,
+      "kind": "changed"
+    },
+    {
+      "page": 4,
+      "kind": "added"
+    }
+  ],
+  "units": [
+    {
+      "kind": "changed",
+      "old": {
+        "locator": {
+          "chunk": 0,
+          "page": 1
+        },
+        "unit_hash": "sha256:516ef14424f65241a80396ca9eb3b25d302813d19efb1e3c136eb1d5c5fc69df"
+      },
+      "new": {
+        "locator": {
+          "chunk": 0,
+          "page": 1
+        },
+        "unit_hash": "sha256:5092005b7582a4f92604c904ee520db3a8ac5e9d378f59f8b7644145526fa39b"
+      },
+      "text": [
+        {
+          "op": "equal",
+          "text": "Assembly manual for the pump "
+        },
+        {
+          "op": "delete",
+          "text": "housing."
+        },
+        {
+          "op": "insert",
+          "text": "housing, issue 2."
+        }
+      ]
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 1,
+          "page": 1
+        },
+        "unit_hash": "sha256:30a8068bcd9ac2cff8cede19839c33f84edec76dc863443d27ec3bf49d04ccb2"
+      },
+      "new": {
+        "locator": {
+          "chunk": 1,
+          "page": 1
+        },
+        "unit_hash": "sha256:30a8068bcd9ac2cff8cede19839c33f84edec76dc863443d27ec3bf49d04ccb2"
+      },
+      "text": null
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 2,
+          "page": 2
+        },
+        "unit_hash": "sha256:422954edca1a8a600f684dd1158529d65dae667320fca0cbd44e7dbc60f25ceb"
+      },
+      "new": {
+        "locator": {
+          "chunk": 2,
+          "page": 2
+        },
+        "unit_hash": "sha256:422954edca1a8a600f684dd1158529d65dae667320fca0cbd44e7dbc60f25ceb"
+      },
+      "text": null
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 3,
+          "page": 2
+        },
+        "unit_hash": "sha256:61233dd51b3d2c3ea27a43220d3955109baeb23d0944dbe6c9c8870b327a4961"
+      },
+      "new": {
+        "locator": {
+          "chunk": 3,
+          "page": 2
+        },
+        "unit_hash": "sha256:61233dd51b3d2c3ea27a43220d3955109baeb23d0944dbe6c9c8870b327a4961"
+      },
+      "text": null
+    },
+    {
+      "kind": "changed",
+      "old": {
+        "locator": {
+          "chunk": 4,
+          "page": 3
+        },
+        "unit_hash": "sha256:a4f00be0de805202eafac3a6e21307b9e4b9fc2c59e8967af01a2f6e114b3c32"
+      },
+      "new": {
+        "locator": {
+          "chunk": 4,
+          "page": 3
+        },
+        "unit_hash": "sha256:e6feb18fc504fcba4b8da6032c70f5c323790db55204425b78cf882333f783a8"
+      },
+      "text": [
+        {
+          "op": "equal",
+          "text": "Torque table: M6 8 Nm; M8 12 "
+        },
+        {
+          "op": "insert",
+          "text": "Nm; M10 24 "
+        },
+        {
+          "op": "equal",
+          "text": "Nm."
+        }
+      ]
+    },
+    {
+      "kind": "removed",
+      "old": {
+        "locator": {
+          "chunk": 5,
+          "page": 3
+        },
+        "unit_hash": "sha256:f0217f561857ccec370d96a502fe5c2789ca417182f37cc55f362813e6f7252c"
+      },
+      "new": null,
+      "text": null
+    },
+    {
+      "kind": "added",
+      "old": null,
+      "new": {
+        "locator": {
+          "chunk": 5,
+          "page": 4
+        },
+        "unit_hash": "sha256:808ef01e922e44b757f2cc1fcd247b19edb6dbb82dc9a378b0a881b76aa0f81d"
+      },
+      "text": null
+    }
+  ],
+  "summary": null
+}

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 486" role="img">
+<title>Three questions about one torque value, three right answers</title>
+<rect x="1" y="1" width="1198" height="484" rx="20" fill="#fffaf0" stroke="#ddd5c3" stroke-width="1.5"/>
+<line x1="216" y1="112" x2="216" y2="300" stroke="#ddd5c3" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="216" y="100" fill="#5b5d7e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">day 0</text>
+<line x1="596" y1="112" x2="596" y2="300" stroke="#ddd5c3" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="596" y="100" fill="#5b5d7e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">day 10</text>
+<line x1="862" y1="112" x2="862" y2="300" stroke="#ddd5c3" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="852" y="100" fill="#5b5d7e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">17</text>
+<line x1="900" y1="112" x2="900" y2="300" stroke="#ddd5c3" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="910" y="100" fill="#5b5d7e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">18</text>
+<line x1="976" y1="112" x2="976" y2="300" stroke="#ddd5c3" stroke-width="2" stroke-dasharray="2 6"/>
+<text x="976" y="100" fill="#5b5d7e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">day 20</text>
+<text x="596" y="48" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="middle" letter-spacing="0">Rev.B is released</text>
+<text x="596" y="70" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" letter-spacing="0">for day 17</text>
+<text x="976" y="48" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">Rev.C is released late</text>
+<text x="976" y="70" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">and applies from day 18</text>
+<text x="36" y="156" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">What applied</text>
+<text x="36" y="178" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">as known today</text>
+<rect x="217" y="130" width="644" height="62" rx="6" fill="#ddd5c3" stroke="none" stroke-width="1.5"/>
+<text x="539" y="168" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">Rev.A  12 Nm</text>
+<rect x="863" y="130" width="36" height="62" rx="6" fill="#ffbf46" stroke="none" stroke-width="1.5"/>
+<text x="881" y="168" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">B</text>
+<rect x="901" y="130" width="248.8" height="62" rx="6" fill="#36b7a5" stroke="none" stroke-width="1.5"/>
+<text x="1025.4" y="168" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">Rev.C  15 Nm</text>
+<text x="36" y="248" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" text-anchor="start" letter-spacing="0">What was answered</text>
+<text x="36" y="270" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0">at that moment</text>
+<rect x="217" y="222" width="644" height="62" rx="6" fill="#ddd5c3" stroke="none" stroke-width="1.5"/>
+<text x="539" y="260" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">Rev.A  12 Nm</text>
+<rect x="863" y="222" width="112" height="62" rx="6" fill="#ffbf46" stroke="none" stroke-width="1.5"/>
+<text x="919" y="260" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">B  14 Nm</text>
+<rect x="977" y="222" width="172.8" height="62" rx="6" fill="#36b7a5" stroke="none" stroke-width="1.5"/>
+<text x="1063.4" y="260" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="0">Rev.C  15 Nm</text>
+<rect x="36" y="326" width="360" height="124" rx="12" fill="#ffffff" stroke="#ddd5c3" stroke-width="1.5"/>
+<text x="56" y="358" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">Asked on day 10</text>
+<text x="56" y="399" fill="#127a6c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">12 Nm</text>
+<text x="56" y="430" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Rev.A. Rev.B is there, not yet in force.</text>
+<rect x="414" y="326" width="360" height="124" rx="12" fill="#ffffff" stroke="#ddd5c3" stroke-width="1.5"/>
+<text x="434" y="358" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">What applied on day 19?</text>
+<text x="434" y="399" fill="#127a6c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">15 Nm</text>
+<text x="434" y="430" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Rev.C, released late for day 18.</text>
+<rect x="792" y="326" width="360" height="124" rx="12" fill="#ffffff" stroke="#ddd5c3" stroke-width="1.5"/>
+<text x="812" y="358" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" letter-spacing="0">What did we say on day 19?</text>
+<text x="812" y="399" fill="#127a6c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="32" font-weight="700" text-anchor="start" letter-spacing="0">14 Nm</text>
+<text x="812" y="430" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Rev.B. Rev.C was not known yet.</text>
+</svg>

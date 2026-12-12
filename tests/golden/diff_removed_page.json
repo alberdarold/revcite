@@ -1,0 +1,133 @@
+{
+  "namespace": "kb",
+  "doc_id": "manual",
+  "old": {
+    "seq": 1,
+    "label": "Rev.A"
+  },
+  "new": {
+    "seq": 2,
+    "label": "Rev.B"
+  },
+  "store": "text",
+  "counts": {
+    "unchanged": 4,
+    "changed": 0,
+    "moved": 0,
+    "added": 0,
+    "removed": 2
+  },
+  "pages": [
+    {
+      "page": 1,
+      "kind": "unchanged"
+    },
+    {
+      "page": 2,
+      "kind": "unchanged"
+    },
+    {
+      "page": 3,
+      "kind": "removed"
+    }
+  ],
+  "units": [
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 0,
+          "page": 1
+        },
+        "unit_hash": "sha256:516ef14424f65241a80396ca9eb3b25d302813d19efb1e3c136eb1d5c5fc69df"
+      },
+      "new": {
+        "locator": {
+          "chunk": 0,
+          "page": 1
+        },
+        "unit_hash": "sha256:516ef14424f65241a80396ca9eb3b25d302813d19efb1e3c136eb1d5c5fc69df"
+      },
+      "text": null
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 1,
+          "page": 1
+        },
+        "unit_hash": "sha256:30a8068bcd9ac2cff8cede19839c33f84edec76dc863443d27ec3bf49d04ccb2"
+      },
+      "new": {
+        "locator": {
+          "chunk": 1,
+          "page": 1
+        },
+        "unit_hash": "sha256:30a8068bcd9ac2cff8cede19839c33f84edec76dc863443d27ec3bf49d04ccb2"
+      },
+      "text": null
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 2,
+          "page": 2
+        },
+        "unit_hash": "sha256:422954edca1a8a600f684dd1158529d65dae667320fca0cbd44e7dbc60f25ceb"
+      },
+      "new": {
+        "locator": {
+          "chunk": 2,
+          "page": 2
+        },
+        "unit_hash": "sha256:422954edca1a8a600f684dd1158529d65dae667320fca0cbd44e7dbc60f25ceb"
+      },
+      "text": null
+    },
+    {
+      "kind": "unchanged",
+      "old": {
+        "locator": {
+          "chunk": 3,
+          "page": 2
+        },
+        "unit_hash": "sha256:61233dd51b3d2c3ea27a43220d3955109baeb23d0944dbe6c9c8870b327a4961"
+      },
+      "new": {
+        "locator": {
+          "chunk": 3,
+          "page": 2
+        },
+        "unit_hash": "sha256:61233dd51b3d2c3ea27a43220d3955109baeb23d0944dbe6c9c8870b327a4961"
+      },
+      "text": null
+    },
+    {
+      "kind": "removed",
+      "old": {
+        "locator": {
+          "chunk": 4,
+          "page": 3
+        },
+        "unit_hash": "sha256:a4f00be0de805202eafac3a6e21307b9e4b9fc2c59e8967af01a2f6e114b3c32"
+      },
+      "new": null,
+      "text": null
+    },
+    {
+      "kind": "removed",
+      "old": {
+        "locator": {
+          "chunk": 5,
+          "page": 3
+        },
+        "unit_hash": "sha256:f0217f561857ccec370d96a502fe5c2789ca417182f37cc55f362813e6f7252c"
+      },
+      "new": null,
+      "text": null
+    }
+  ],
+  "summary": null
+}

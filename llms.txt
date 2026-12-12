@@ -1,0 +1,28 @@
+# revcite
+
+> A small Python library (Apache-2.0, alpha) that keeps document revisions straight in a vector store, so that a
+> RAG application answers from the revision in force, or as of a date, and can check its citations later.
+
+revcite sits next to the vector store. It does not parse, chunk, embed or answer, and it does not own the vectors.
+The core needs only the Python standard library and contains no model. Store adapters: Qdrant and in-memory.
+Install with `pip install "revcite[qdrant]"`; Python 3.11 to 3.13.
+
+The order of work: `Registry.open()`, `recover()` at start-up, `plan()`, `begin()`, write points with
+`txn.unit_payload()`, `txn.commit()`. At query time, `registry.filter()` combined with the application's own filter.
+For each hit, `registry.pin()`; later, `registry.check()`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/alberdarold/revcite/main/README.md): what it does, quick start, benchmark results
+- [User guide](https://raw.githubusercontent.com/alberdarold/revcite/main/docs/guide.md): every feature, with code
+- [API reference](https://raw.githubusercontent.com/alberdarold/revcite/main/docs/api.md): every public name and signature
+- [Example](https://raw.githubusercontent.com/alberdarold/revcite/main/examples/versioned_qa.py): versioned question answering with Qdrant, offline
+- [Comparison](https://raw.githubusercontent.com/alberdarold/revcite/main/docs/comparison.md): nearby projects, and when a "latest" flag is enough
+
+## Optional
+
+- [Architecture decisions](https://raw.githubusercontent.com/alberdarold/revcite/main/docs/adr/README.md): why it is built this way
+- [Benchmarks](https://raw.githubusercontent.com/alberdarold/revcite/main/bench/README.md): plans and reports, failures included
+- [revcite-judge](https://raw.githubusercontent.com/alberdarold/revcite/main/addons/revcite-judge/README.md): optional models for the review queue
+- [AGENTS.md](https://raw.githubusercontent.com/alberdarold/revcite/main/AGENTS.md): rules for coding agents that change revcite
+- [Changelog](https://raw.githubusercontent.com/alberdarold/revcite/main/CHANGELOG.md)

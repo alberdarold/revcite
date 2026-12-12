@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/alberdarold/revcite/discussions
+    about: Ask how to use revcite, or share how you use it.
+  - name: Report a vulnerability privately
+    url: https://github.com/alberdarold/revcite/security/advisories/new
+    about: Never report security problems in a public issue.

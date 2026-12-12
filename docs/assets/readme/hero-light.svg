@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img">
+<title>revcite: answers from the revision in force</title>
+<rect x="1" y="1" width="1198" height="428" rx="20" fill="#fffaf0" stroke="#ddd5c3" stroke-width="1.5"/>
+<g transform="translate(527 6) scale(0.285)">
+<g stroke="#36b7a5" stroke-width="18" stroke-linecap="round">
+<path d="M278 380V434M336 372V434M226 434H408"/></g>
+<path fill="#36b7a5" d="M186 188C182 120 226 94 299 94C372 94 413 124 412 180C411 206 405 226 394 242
+C401 258 404 274 404 292C404 350 360 394 290 394C266 394 244 392 224 388C204 404 182 422 160 424
+C145 425 139 414 142 402L172 296C160 254 164 214 186 188Z"/>
+<path fill="#fff4de" d="M186 262C256 258 312 296 314 354C288 348 262 350 244 364
+C230 354 214 356 204 372C192 368 180 378 174 392C172 350 194 306 186 262Z"/>
+<circle cx="262" cy="180" r="31" fill="#ffbf46"/><circle cx="346" cy="180" r="31" fill="#ffbf46"/>
+<circle cx="267" cy="182" r="15" fill="#1f214f"/><circle cx="341" cy="182" r="15" fill="#1f214f"/>
+<path fill="#fff4de" d="M290 204H318L304 232Z"/>
+<path fill="#fff4de" d="M304 174C288 150 262 138 224 149C212 152 210 136 220 132C256 118
+288 126 304 148C320 126 352 118 388 132C398 136 396 152 384 149C346 138 320 150 304 174Z"/>
+<g stroke="#fff4de" stroke-width="11" stroke-linecap="round">
+<path d="M344 268V292M372 290V314M344 318V342"/></g>
+</g>
+<text x="600" y="178" fill="#127a6c" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="600" text-anchor="middle" letter-spacing="3">DOCUMENT REVISIONS FOR RAG</text>
+<text x="600" y="250" fill="#1f214f" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" text-anchor="middle" letter-spacing="0">Answers from the revision</text>
+<text x="600" y="322" fill="#127a6c" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="62" font-weight="700" text-anchor="middle" letter-spacing="0">in force.</text>
+<text x="600" y="376" fill="#5b5d7e" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="400" text-anchor="middle" letter-spacing="0">Keep every revision straight in your vector store, and check any citation later.</text>
+</svg>

@@ -1,0 +1,144 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "revcite"
+version = "0.1.0"
+description = "Document-control-grade versioning for RAG: revision lineage, safe replace, version-aware filters and citation checks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "The revcite Authors" }]
+keywords = [
+    "rag",
+    "retrieval-augmented-generation",
+    "llm",
+    "versioning",
+    "document-control",
+    "document-management",
+    "vector-database",
+    "qdrant",
+    "citations",
+    "bitemporal",
+    "audit-trail",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Indexing",
+    "Typing :: Typed",
+]
+# The core uses the standard library only. Store clients and frameworks will be optional extras.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/alberdarold/revcite"
+Documentation = "https://github.com/alberdarold/revcite/blob/main/docs/guide.md"
+Source = "https://github.com/alberdarold/revcite"
+Issues = "https://github.com/alberdarold/revcite/issues"
+Changelog = "https://github.com/alberdarold/revcite/blob/main/CHANGELOG.md"
+
+[project.scripts]
+revcite = "revcite.cli:main"
+
+[project.optional-dependencies]
+qdrant = [
+    "qdrant-client>=1.10,<2",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.11",
+    "prov>=2.0,<3",
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "qdrant-client>=1.10,<2",
+    "ruff>=0.6",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/revcite"]
+
+[tool.hatch.build.targets.sdist]
+# Everything the tests need is included, so that whoever packages revcite can run them. The add-on
+# is a package of its own, and its tests are not part of this one.
+exclude = ["/.github", "/addons", "/docs/assets"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "addons/revcite-judge/src"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "S", "PT", "C4", "RET", "ARG", "PTH", "N", "PL"]
+# PLR0913/PLR0917: keyword-heavy public APIs are intended. N818: exception names such as
+# StalePlan and HistoryConflict read better without an "Error" suffix (used in the ADRs).
+ignore = ["PLR0913", "PLR0917", "PLR2004", "PLR0911", "PLR0912", "N818"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106", "S311", "PLR0915", "ARG001", "PLC0415"]
+# The benchmark harness: seeded pseudo-random data, asserts as internal checks, interface methods
+# that ignore some arguments, long report lines, and generator closures called within their loop.
+"addons/revcite-judge/judge_tests/**" = ["S101", "S105", "S311", "PLC0415"]
+# scikit-learn is an optional extra, imported only when a classical judge is built.
+"addons/revcite-judge/src/revcite_judge/classical.py" = ["PLC0415"]
+"addons/revcite-judge/src/revcite_judge/local_llm.py" = ["PLC0415"]
+# Vendors' packages are optional extras too, imported only when a model is built.
+"addons/revcite-judge/src/revcite_judge/providers.py" = ["PLC0415"]
+"bench/**" = ["S101", "S311", "S603", "S607", "PLR0915", "ARG001", "ARG002", "E501", "B023", "PLC0415"]
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["src", "tests", "examples", "bench", "tools", "addons/revcite-judge/src", "addons/revcite-judge/judge_tests"]
+mypy_path = "bench:addons/revcite-judge/src"
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+# The add-on's optional extras: without type information, or not installed.
+module = [
+    "sklearn",
+    "sklearn.*",
+    "openvino_genai", "openvino",
+    "openai",
+    "anthropic",
+    "google",
+    "google.*",
+    "httpx2",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "addons/revcite-judge/judge_tests"]
+pythonpath = ["addons/revcite-judge/src"]
+addopts = "-q --strict-markers --strict-config"
+filterwarnings = [
+    "error",
+    # qdrant-client's local mode ignores payload indexes and says so; harmless in tests.
+    "ignore:Payload indexes have no effect in the local Qdrant:UserWarning",
+    # Python 3.13 and newer warn about SQLite connections that tests leave open, some on purpose to
+    # imitate a crash.
+    "ignore:unclosed database in:ResourceWarning",
+]
+
+[tool.coverage.run]
+source = ["revcite"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = true
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError", "@overload", "^\\s*\\.\\.\\.$"]

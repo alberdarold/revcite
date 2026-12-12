@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use revcite in research, please cite it as below."
+title: "revcite: document-control-grade versioning for retrieval-augmented generation"
+type: software
+authors:
+  - name: "The revcite Authors"
+repository-code: "https://github.com/alberdarold/revcite"
+license: Apache-2.0
+version: 0.1.0
+abstract: >-
+  revcite is a Python library that sits next to a vector store and gives every document a stable
+  identity and a revision history. It replaces indexed revisions safely, filters retrieval to the
+  revision in force (now, as of a date, or a named revision), pins citations that can be checked
+  later, and detects renamed revisions for review. Its benchmarks are pre-registered and report
+  failures alongside successes.
+keywords:
+  - retrieval-augmented generation
+  - RAG
+  - document control
+  - versioning
+  - bitemporal
+  - citations
+  - vector database

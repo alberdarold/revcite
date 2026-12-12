@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img">
+<title>How revcite works, in four steps</title>
+<rect x="1" y="1" width="1198" height="398" rx="20" fill="#16183b" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="48" y="56" fill="#b4b6d3" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="2">YOUR PIPELINE</text>
+<rect x="48" y="82" width="150" height="46" rx="10" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="123" y="111" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" letter-spacing="0">Parse</text>
+<rect x="48" y="144" width="150" height="46" rx="10" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="123" y="173" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" letter-spacing="0">Chunk</text>
+<rect x="48" y="206" width="150" height="46" rx="10" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="123" y="235" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle" letter-spacing="0">Embed</text>
+<text x="266" y="56" fill="#4fd0bd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="2">REVCITE</text>
+<line x1="198" y1="167" x2="266" y2="167" stroke="#36b7a5" stroke-width="2" stroke-dasharray=""/>
+<rect x="266" y="82" width="208" height="170" rx="12" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="284" y="116" fill="#4fd0bd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="0">01</text>
+<text x="284" y="156" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Register</text>
+<text x="284" y="196" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">New document, or a</text>
+<text x="284" y="220" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">revision of an old one?</text>
+<line x1="474" y1="167" x2="492" y2="167" stroke="#36b7a5" stroke-width="2" stroke-dasharray=""/>
+<rect x="492" y="82" width="208" height="170" rx="12" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="510" y="116" fill="#4fd0bd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="0">02</text>
+<text x="510" y="156" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Switch</text>
+<text x="510" y="196" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Old out, new in, at one</text>
+<text x="510" y="220" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">instant. Safe in a crash.</text>
+<line x1="700" y1="167" x2="718" y2="167" stroke="#36b7a5" stroke-width="2" stroke-dasharray=""/>
+<rect x="718" y="82" width="208" height="170" rx="12" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="736" y="116" fill="#4fd0bd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="0">03</text>
+<text x="736" y="156" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Filter</text>
+<text x="736" y="196" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Only what is in force:</text>
+<text x="736" y="220" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">now, or as of a date.</text>
+<line x1="926" y1="167" x2="944" y2="167" stroke="#36b7a5" stroke-width="2" stroke-dasharray=""/>
+<rect x="944" y="82" width="208" height="170" rx="12" fill="#1f214f" stroke="#3b3e74" stroke-width="1.5"/>
+<text x="962" y="116" fill="#4fd0bd" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="600" text-anchor="start" letter-spacing="0">04</text>
+<text x="962" y="156" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start" letter-spacing="0">Cite</text>
+<text x="962" y="196" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">Pin each source. Check</text>
+<text x="962" y="220" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" letter-spacing="0">later if it still holds.</text>
+<line x1="123" y1="252" x2="123" y2="296" stroke="#36b7a5" stroke-width="2" stroke-dasharray="2 6"/>
+<line x1="370" y1="252" x2="370" y2="296" stroke="#36b7a5" stroke-width="2" stroke-dasharray="2 6"/>
+<line x1="596" y1="252" x2="596" y2="296" stroke="#36b7a5" stroke-width="2" stroke-dasharray="2 6"/>
+<line x1="822" y1="252" x2="822" y2="296" stroke="#36b7a5" stroke-width="2" stroke-dasharray="2 6"/>
+<rect x="48" y="296" width="1104" height="74" rx="12" fill="#1f214f" stroke="#36b7a5" stroke-width="1.5"/>
+<text x="72" y="341" fill="#fff4de" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start" letter-spacing="0">Your vector store</text>
+<text x="1128" y="341" fill="#b4b6d3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="end" letter-spacing="0">Your vectors stay yours. revcite adds a few fields to each point and returns filters.</text>
+</svg>

@@ -1,0 +1,36 @@
+name: Feature or adapter request
+description: A new capability, vector-store adapter or framework integration.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What goes wrong today in your RAG pipeline? A real example (made anonymous) helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like revcite to do
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Vector-store adapter (pgvector, LanceDB, Chroma, Weaviate, Milvus, other)
+        - Framework integration (LlamaIndex, LangChain, Haystack, other)
+        - Revision detection and review queue
+        - Retrieval filters and citations
+        - Lifecycle, retention, purge
+        - Register export and audit log
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution
+      options:
+        - label: I could help build or test this.

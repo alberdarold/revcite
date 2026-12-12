@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "revcite-judge"
+version = "0.1.0.dev0"
+description = "Optional models for revcite: judges of the review queue, and decisions without a person (pre-alpha)"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "The revcite Authors" }]
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+dependencies = ["revcite"]
+
+[project.urls]
+Source = "https://github.com/alberdarold/revcite"
+
+[project.optional-dependencies]
+classical = ["scikit-learn>=1.5"]
+openvino = ["openvino-genai"]
+# Any of these works in the local slot only when the server runs on the same machine.
+openai = ["openai>=3,<4"]
+google = ["google-genai>=3,<4"]
+anthropic = ["anthropic>=2,<3"]
+
+[project.scripts]
+revcite-judge = "revcite_judge.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/revcite_judge"]
