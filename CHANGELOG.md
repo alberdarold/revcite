@@ -18,6 +18,12 @@ First public release. The sections below follow the milestones in which it was b
   called for real.
 - Windows and macOS are covered by CI only from this release on.
 
+### Fixed (found by the first public CI run, 12 December 2026)
+- Windows: `purge()`, `gc()` and `recover()` can delete the original files, which are write-protected. Before,
+  they stopped with "Access is denied".
+- Opening a registry while another process writes to it waits up to 5 seconds. Before, it could stop at once with
+  "database is locked" when the file was not yet in write-ahead mode.
+
 ### Added (M8, decisions without a person, 12 December 2026)
 - `revcite.deciding` (ADR 0010): `Answer`, `LinkBasis`, `LinkDecision`, `LinkDecisionRecord`,
   `link_basis()`, `blockers()` and `doubts()`. revcite still contains no model and asks none.

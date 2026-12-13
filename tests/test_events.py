@@ -7,6 +7,8 @@ from __future__ import annotations
 import json
 import sqlite3
 import tempfile
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 import pytest
@@ -32,12 +34,13 @@ def _populate(root: Path, clock: ManualClock) -> int:
         return len(reg.log())
 
 
-def _connect(root: Path) -> sqlite3.Connection:
+@contextmanager
+def _connect(root: Path) -> Iterator[sqlite3.Connection]:
     """Open the database the way an attacker with file access would, without the guards."""
-    conn = sqlite3.connect(root / "registry.sqlite")
-    conn.execute("DROP TRIGGER IF EXISTS events_no_update")
-    conn.execute("DROP TRIGGER IF EXISTS events_no_delete")
-    return conn
+    with closing(sqlite3.connect(root / "registry.sqlite")) as conn, conn:
+        conn.execute("DROP TRIGGER IF EXISTS events_no_update")
+        conn.execute("DROP TRIGGER IF EXISTS events_no_delete")
+        yield conn
 
 
 def _tamper(root: Path, seq: int, field: str) -> None:

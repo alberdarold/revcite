@@ -66,7 +66,7 @@ class BlobStore:
         """Remove a blob (purge and garbage collection only). Return whether it existed."""
         target = self.path(rev_id)
         try:
-            target.unlink()
+            _remove(target)
         except FileNotFoundError:
             return False
         _fsync_dir(target.parent)
@@ -123,7 +123,7 @@ class BlobStore:
             rev_id = PREFIX + digest.hexdigest()
             final = self.path(rev_id)
             if final.exists():
-                tmp.unlink()
+                _remove(tmp)
                 return rev_id, size
             final.parent.mkdir(mode=0o700, exist_ok=True)
             tmp.chmod(0o444)
@@ -132,14 +132,21 @@ class BlobStore:
             except PermissionError:  # pragma: no cover - Windows: target exists and is read-only
                 if not final.exists():
                     raise
-                tmp.unlink()
+                _remove(tmp)
                 return rev_id, size
             _fsync_dir(final.parent)
             return rev_id, size
         except BaseException:
             with contextlib.suppress(FileNotFoundError):
-                tmp.unlink()
+                _remove(tmp)
             raise
+
+
+def _remove(path: Path) -> None:
+    """Delete a file, write-protected or not."""
+    if os.name == "nt":  # pragma: no cover - Windows refuses to delete a read-only file
+        path.chmod(0o600)
+    path.unlink()
 
 
 def _fsync_dir(path: Path) -> None:

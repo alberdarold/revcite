@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import time
 from collections.abc import Iterator, Mapping, Sequence
 from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
@@ -205,6 +206,10 @@ class RegistryStore(Protocol):
     def mark_backend_removed(self, doc_key: str, seq: int, backend: str, at: int) -> None: ...
 
 
+BUSY_SECONDS = 5
+"""How long to wait for another process that is writing."""
+
+
 class SQLiteStore:
     """:class:`RegistryStore` on a local SQLite file. Not thread-safe: one per thread."""
 
@@ -214,14 +219,30 @@ class SQLiteStore:
         self._conn.row_factory = sqlite3.Row
         self._in_transaction = False
         try:
-            self._conn.execute("PRAGMA busy_timeout = 5000")
-            self._conn.execute("PRAGMA journal_mode = WAL")
+            self._conn.execute(f"PRAGMA busy_timeout = {BUSY_SECONDS * 1000}")
+            self._use_wal()
             self._conn.execute("PRAGMA foreign_keys = ON")
             self._conn.execute("PRAGMA synchronous = FULL")
             self._ensure_schema()
         except BaseException:
             self._conn.close()
             raise
+
+    def _use_wal(self) -> None:
+        """Switch to the write-ahead log, waiting while another process writes.
+
+        SQLite does not apply ``busy_timeout`` to this switch: it can answer "locked" at once.
+        """
+        deadline = time.monotonic() + BUSY_SECONDS
+        while True:
+            try:
+                self._conn.execute("PRAGMA journal_mode = WAL")
+            except sqlite3.OperationalError as exc:
+                if exc.sqlite_errorcode != sqlite3.SQLITE_BUSY or time.monotonic() > deadline:
+                    raise
+                time.sleep(0.02)
+            else:
+                return
 
     def _ensure_schema(self) -> None:
         """Create the tables, or migrate an older registry, in one transaction."""
