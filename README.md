@@ -1,7 +1,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/alberdarold/revcite/main/docs/assets/readme/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/alberdarold/revcite/main/docs/assets/readme/hero-light.svg">
-  <img alt="revcite: answers from the revision in force. Keep every revision straight in your vector store, and check any citation later." src="https://raw.githubusercontent.com/alberdarold/revcite/main/docs/assets/readme/hero-light.svg" width="100%">
+  <img alt="revcite: version control for the documents behind your RAG. Keep every revision straight in your vector store, and check any citation later." src="https://raw.githubusercontent.com/alberdarold/revcite/main/docs/assets/readme/hero-light.svg" width="100%">
 </picture>
 
 <p align="center">
