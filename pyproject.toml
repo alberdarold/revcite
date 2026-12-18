@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "revcite"
 version = "0.1.0"
-description = "Document-control-grade versioning for RAG: revision lineage, safe replace, version-aware filters and citation checks."
+description = "Version control for the documents behind your RAG: revision lineage, safe replace, version-aware filters and citation checks."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"

@@ -105,7 +105,7 @@ def hero(theme: Theme) -> str:
     return picture(
         theme,
         430,
-        "revcite: answers from the revision in force",
+        "revcite: version control for the documents behind your RAG",
         owl(middle - 73, 6, 0.285),
         text(
             middle,
@@ -118,8 +118,16 @@ def hero(theme: Theme) -> str:
             font=MONO,
             spacing=3,
         ),
-        text(middle, 250, "Answers from the revision", theme.ink, 62, weight=700, anchor="middle"),
-        text(middle, 322, "in force.", theme.accent, 62, weight=700, anchor="middle"),
+        text(
+            middle,
+            250,
+            "Version control for the documents",
+            theme.ink,
+            54,
+            weight=700,
+            anchor="middle",
+        ),
+        text(middle, 322, "behind your RAG.", theme.accent, 54, weight=700, anchor="middle"),
         text(
             middle,
             376,
