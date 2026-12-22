@@ -88,7 +88,7 @@ def test_other_near_duplicate_algorithm_is_refused(tmp_path: Path, clock: Manual
 
 @pytest.mark.parametrize(
     ("namespace", "doc_id"),
-    [("", "a"), ("ns", ""), ("ns", "a\x00b"), ("x" * 257, "a"), ("ns", "é" * 300)],
+    [("", "a"), ("ns", ""), ("ns", "a\x00b"), ("x" * 257, "a"), ("ns", "é" * 2049)],
 )
 def test_invalid_identifiers(registry: Registry, namespace: str, doc_id: str) -> None:
     with pytest.raises(ValueError, match="must be"):

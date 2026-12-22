@@ -104,6 +104,8 @@ Residual risk, which must be documented for users:
 - No built-in encryption in the MVP.
 - Recommend full-disk encryption (FileVault, LUKS, BitLocker), a registry folder with mode `0700`, and
   database and blobs readable only by the service account.
+- A host whose services share data through a group may open the registry with `dir_mode` and
+  `file_mode` instead ([ADR 0012](0012-host-integration-options.md)).
 - A pluggable encrypting blob store can come later.
 
 ## Logging

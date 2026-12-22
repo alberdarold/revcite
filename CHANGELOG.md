@@ -6,6 +6,18 @@ minor version may break the API.
 
 ## [Unreleased]
 
+### Added (options for hosts, ADR 0012)
+- `Registry.open(dir_mode=, file_mode=)`: permissions for a registry shared by the users of one group, for
+  example `dir_mode=0o2770, file_mode=0o660`. Folders, blobs and the database created from then on get them,
+  whatever the umask. Without them a new registry is private, as before.
+- `Registry.open(originals="none")`: `register()` and `begin()` hash the file and keep no copy;
+  `Revision.blob_present` is false. The default `"keep"` is unchanged. `Registry.originals` tells which.
+- `Registry.purge(on_shared="keep_content")`: erases one of several documents that hold the same bytes and
+  keeps the shared original; `PurgeReport.kept_files` names it. The default still raises `SharedContent`.
+
+### Changed
+- A `doc_id` may be up to 4096 UTF-8 bytes (was 512), for hosts whose ids are folder paths.
+
 ## [0.1.0] - 2026-12-12
 
 First public release. The sections below follow the milestones in which it was built.

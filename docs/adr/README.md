@@ -16,3 +16,4 @@ questions. A status changes from Proposed to Accepted only after review by the p
 | [0009](0009-judging-interface.md) | A small interface for judges of the review queue | Proposed |
 | [0010](0010-automatic-decisions.md) | A decider may link revisions without a person | Accepted |
 | [0011](0011-model-gate-and-egress.md) | The model gate, and when text may leave the machine | Accepted |
+| [0012](0012-host-integration-options.md) | Options for hosts that run revcite inside a larger system | Proposed |
