@@ -29,7 +29,7 @@ from revcite import filters, neardup, validity
 from revcite._linklog import LinkReplay, decision_problems, link_problems
 from revcite._schema import SCHEMA_VERSION
 from revcite.adapters import Adapter
-from revcite.blobs import BlobSource, BlobStore
+from revcite.blobs import BlobSource, BlobStore, check_modes, make_dir
 from revcite.citations import (
     Citation,
     CitationCheck,
@@ -136,6 +136,8 @@ from revcite.validity import TimeChange
 __all__ = ["CLOCK_TOLERANCE_MS", "Registry", "Scope", "TimeMode"]
 
 TimeMode = Literal["current", "valid", "recorded"]
+Originals = Literal["keep", "none"]
+OnShared = Literal["raise", "keep_content"]
 Scope = Literal["namespace", "registry"]
 
 DB_FILE = "registry.sqlite"
@@ -148,7 +150,7 @@ DEFAULT_LEASE_MS = 15 * 60 * 1000
 """Default lease on a document while a new revision is written."""
 SIMILARITY_WARNING = 0.3
 MAX_CANDIDATES = 5
-MAX_DOC_ID_BYTES = 512
+MAX_DOC_ID_BYTES = 4096
 MAX_NAMESPACE_CHARS = 256
 MAX_LABEL_CHARS = 256
 MAX_FIELD_CHARS = 2048
@@ -256,6 +258,7 @@ class Registry:
         detector: DetectorConfig,
         switch_delay_ms: int = DEFAULT_SWITCH_DELAY_MS,
         lease_ms: int = DEFAULT_LEASE_MS,
+        originals: Originals = "keep",
     ) -> None:
         """Use :meth:`open` instead."""
         self._root = root
@@ -267,6 +270,7 @@ class Registry:
         self._detector = detector
         self._switch_delay = switch_delay_ms
         self._lease_ms = lease_ms
+        self._originals: Originals = originals
         self._hook: Hook = _no_hook
         self._indexed: set[str] = set()
 
@@ -281,6 +285,9 @@ class Registry:
         actor: str | None = None,
         switch_delay_ms: int = DEFAULT_SWITCH_DELAY_MS,
         lease_ms: int = DEFAULT_LEASE_MS,
+        originals: Originals = "keep",
+        dir_mode: int | None = None,
+        file_mode: int | None = None,
     ) -> Self:
         """Open the registry in folder ``path``, creating it unless ``create`` is false.
 
@@ -290,20 +297,37 @@ class Registry:
         between planning a switch and the switch time T; it must exceed the stores' write latency
         plus the clock skew between readers and writers (ADR 0002). ``lease_ms`` is how long a
         writer holds a document before another writer may take it over.
+
+        ``originals`` says what :meth:`register` and :meth:`begin` do with the file they are given:
+        ``"keep"`` (the default) stores a copy in ``blobs/``; ``"none"`` only hashes it, for hosts
+        that keep their originals elsewhere or must not keep them at all. revcite never reads a
+        stored original back, so planning, filters, citations and purge work the same either way;
+        a revision registered with ``"none"`` has ``blob_present`` false, like an adopted one. The
+        choice applies to each call of this ``Registry`` object; files already stored stay.
+
+        ``dir_mode`` and ``file_mode`` let several users of one group share the registry folder,
+        for example ``dir_mode=0o2770, file_mode=0o660``: they apply to the folders, the database
+        and the blobs created from now on, whatever the umask (blobs keep only the read bits).
+        Without them a new registry is private to its owner, as before.
         """
         if switch_delay_ms < 0 or lease_ms <= 0:
             raise ValueError("switch_delay_ms must be >= 0 and lease_ms > 0")
+        if originals not in ("keep", "none"):
+            raise ValueError(f"originals must be 'keep' or 'none', not {originals!r}")
+        check_modes(dir_mode, file_mode)
         root = Path(path)
         database = root / DB_FILE
         if not database.exists():
             if not create:
                 raise FileNotFoundError(f"no revcite registry in {root}")
-            root.mkdir(mode=0o700, parents=True, exist_ok=True)
+            make_dir(root, dir_mode, parents=True)
+            if file_mode is not None:
+                _create_file(database, file_mode)
         the_clock = clock if clock is not None else SystemClock()
         store = SQLiteStore(database)
         try:
             registry_id = _initialise(store, the_clock, actor)
-            blobs = BlobStore(root / BLOB_DIR)
+            blobs = BlobStore(root / BLOB_DIR, dir_mode=dir_mode, file_mode=file_mode)
         except BaseException:
             store.close()
             raise
@@ -316,6 +340,7 @@ class Registry:
             detector if detector is not None else DetectorConfig(),
             switch_delay_ms,
             lease_ms,
+            originals,
         )
 
     def close(self) -> None:
@@ -347,6 +372,11 @@ class Registry:
     def blobs(self) -> BlobStore:
         """The store of original files."""
         return self._blobs
+
+    @property
+    def originals(self) -> Originals:
+        """Whether :meth:`register` and :meth:`begin` keep a copy of the file (``"keep"``)."""
+        return self._originals
 
     @property
     def clock(self) -> Clock:
@@ -955,7 +985,7 @@ class Registry:
         start = to_ms(valid_from) if valid_from is not None else None
         approved_ms = to_ms(approved_at) if approved_at is not None else None
 
-        rev_id, size = self._blobs.put(source)
+        rev_id, size, kept = self._take_source(source)
         if rev_id != plan.rev_id:
             raise PlanMismatch("the file differs from the planned file; plan again")
 
@@ -1015,7 +1045,7 @@ class Registry:
                 unit_count=None,
                 units_root=None,
                 index_state=IndexState.NONE,
-                blob_present=True,
+                blob_present=kept,
             )
             self._store.insert_revision(revision)
             ended: dict[str, object] | None = None
@@ -1224,6 +1254,14 @@ class Registry:
 
     # -- safe replace (M2) --------------------------------------------------------------------
 
+    def _take_source(self, source: BlobSource) -> tuple[str, int, bool]:
+        """Content id and size of a file to register, and whether a copy of it was stored."""
+        if self._originals == "keep":
+            rev_id, size = self._blobs.put(source)
+            return rev_id, size, True
+        rev_id, size = _hash_source(source)
+        return rev_id, size, False
+
     def begin(
         self,
         plan: Plan,
@@ -1263,7 +1301,7 @@ class Registry:
         change_note = _clean_field("change_note", change_note)
         source_uri = _clean_field("source_uri", source_uri)
         start = to_ms(valid_from) if valid_from is not None else END
-        rev_id, size = self._blobs.put(source)
+        rev_id, size, kept = self._take_source(source)
         if rev_id != plan.rev_id:
             raise PlanMismatch("the file differs from the planned file; plan again")
         owner = secrets.token_hex(8)
@@ -1312,7 +1350,7 @@ class Registry:
                     unit_count=None,
                     units_root=None,
                     index_state=IndexState.NONE,
-                    blob_present=True,
+                    blob_present=kept,
                 )
             )
             self._store_detection_data(document.doc_key, seq, plan)
@@ -2143,6 +2181,7 @@ class Registry:
         *,
         reason: str = "erasure-request",
         include_duplicates: bool = False,
+        on_shared: OnShared = "raise",
         actor: str | None = None,
     ) -> PurgeReport:
         """Erase a document: its units in every store, its original files and its metadata.
@@ -2154,13 +2193,26 @@ class Registry:
 
         If another document holds the same original file, the purge would leave that content in
         place, so it raises :class:`~revcite.errors.SharedContent` naming those documents;
-        ``include_duplicates=True`` purges them in the same call. The report lists the deleted
-        point ids, so the host can delete what it derived from them (for example page images).
+        ``include_duplicates=True`` purges them in the same call. ``on_shared="keep_content"`` is
+        for hosts where several documents may hold the same bytes on purpose (one file synced
+        under two paths): only this document is erased, a stored original is deleted only when no
+        other live document refers to it, and :attr:`PurgeReport.kept_files` names the ones kept.
+        The report lists the deleted point ids, so the host can delete what it derived from them
+        (for example page images).
         """
+        if on_shared not in ("raise", "keep_content"):
+            raise ValueError(f"on_shared must be 'raise' or 'keep_content', not {on_shared!r}")
+        if on_shared == "keep_content" and include_duplicates:
+            raise ValueError("include_duplicates and on_shared='keep_content' exclude each other")
         stores = _optional_stores(adapters)
         actor = _clean_field("actor", actor)
         code = _reason_code(reason)
         document = self._live_document(namespace, doc_id)
+        if on_shared == "keep_content":
+            group = self._sharing_group(document)
+            kept = self._shared_files(group, only=document.doc_key)
+            report = self._purge_one(document, stores, code, actor)
+            return dataclasses.replace(report, kept_files=kept)
         group = self._sharing_group(document)
         shared = self._shared_files(group)
         if len(group) > 1 and not include_duplicates:
@@ -4676,6 +4728,18 @@ def _order_group(
 
 def _digest(salt: bytes, value: str | None) -> str | None:
     return None if value is None else salted_digest(salt, value)
+
+
+def _create_file(path: Path, mode: int) -> None:
+    """Create an empty file with exactly ``mode``, unless another process created it first."""
+    try:
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    except FileExistsError:
+        return
+    try:
+        os.fchmod(fd, mode)
+    finally:
+        os.close(fd)
 
 
 def _hash_source(source: BlobSource) -> tuple[str, int]:

@@ -720,6 +720,9 @@ class PurgeReport:
     still_superseded: tuple[tuple[str, str], ...] = ()
     """Documents whose revision an automatic or confirmed link from a purged document had ended.
     They stay ended; ``undo_link`` can bring them back (ADR 0007)."""
+    kept_files: tuple[str, ...] = ()
+    """With ``on_shared="keep_content"``: content ids of this document's original files that other
+    live documents still hold, so they were not deleted."""
 
 
 @dataclass(frozen=True, slots=True)

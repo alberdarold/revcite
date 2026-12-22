@@ -17,7 +17,7 @@ from typing import BinaryIO
 from revcite.errors import BlobError
 from revcite.hashing import CHUNK_SIZE, PREFIX, content_id, content_id_stream, is_content_id
 
-__all__ = ["BlobSource", "BlobStore"]
+__all__ = ["BlobSource", "BlobStore", "check_modes", "make_dir"]
 
 BlobSource = bytes | str | os.PathLike[str] | BinaryIO
 """Bytes, a file path, or an open binary stream."""
@@ -28,14 +28,23 @@ class BlobStore:
 
     Writes go to a temporary file in the same folder, are flushed to disk, and are then renamed
     into place atomically and made read-only. Writing the same content twice is a no-op.
+
+    ``dir_mode`` and ``file_mode`` set the permissions of the folders and blobs it creates, for a
+    store shared by several users of one group (see :func:`check_modes`). Without them, folders are
+    created ``0o700`` (less the umask) and blobs ``0o444``.
     """
 
-    def __init__(self, root: Path) -> None:
+    def __init__(
+        self, root: Path, *, dir_mode: int | None = None, file_mode: int | None = None
+    ) -> None:
         """Use (and create if needed) the folder ``root``."""
+        check_modes(dir_mode, file_mode)
         self._root = root
         self._tmp = root / ".tmp"
-        root.mkdir(mode=0o700, parents=True, exist_ok=True)
-        self._tmp.mkdir(mode=0o700, exist_ok=True)
+        self._dir_mode = dir_mode
+        self._blob_mode = 0o444 if file_mode is None else file_mode & 0o444
+        make_dir(root, dir_mode, parents=True)
+        make_dir(self._tmp, dir_mode)
 
     @property
     def root(self) -> Path:
@@ -125,8 +134,8 @@ class BlobStore:
             if final.exists():
                 _remove(tmp)
                 return rev_id, size
-            final.parent.mkdir(mode=0o700, exist_ok=True)
-            tmp.chmod(0o444)
+            make_dir(final.parent, self._dir_mode)
+            tmp.chmod(self._blob_mode)
             try:
                 tmp.replace(final)
             except PermissionError:  # pragma: no cover - Windows: target exists and is read-only
@@ -140,6 +149,49 @@ class BlobStore:
             with contextlib.suppress(FileNotFoundError):
                 _remove(tmp)
             raise
+
+
+def check_modes(dir_mode: int | None, file_mode: int | None) -> None:
+    """Refuse permissions that would lock the owner out or let anyone on the host write.
+
+    ``dir_mode`` must give the owner ``rwx`` and may add group bits and the setgid bit, for example
+    ``0o2770``. ``file_mode`` must give the owner ``rw`` and may add group bits, for example
+    ``0o660``. Neither may give "others" write access.
+    """
+    if dir_mode is not None and (
+        dir_mode & ~0o7777 or dir_mode & 0o700 != 0o700 or dir_mode & 0o002
+    ):
+        raise ValueError(
+            f"dir_mode {dir_mode:#o} must give the owner rwx, stay within 0o7777 and not let "
+            "others write"
+        )
+    if file_mode is not None and (
+        file_mode & ~0o666 or file_mode & 0o600 != 0o600 or file_mode & 0o002
+    ):
+        raise ValueError(
+            f"file_mode {file_mode:#o} must give the owner rw, stay within 0o666 and not let "
+            "others write"
+        )
+
+
+def make_dir(path: Path, mode: int | None, *, parents: bool = False) -> None:
+    """Create the folder ``path`` unless it exists.
+
+    With ``mode`` None the folder is created ``0o700`` less the umask, as before. Otherwise the new
+    folder gets exactly ``mode``, setgid bit included, whatever the umask: ``mkdir`` alone would
+    apply the umask and, on Linux, ignore the setgid bit. A folder that already exists is left
+    as it is: it may belong to another user of the group.
+    """
+    if mode is None:
+        path.mkdir(mode=0o700, parents=parents, exist_ok=True)
+        return
+    if parents:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        path.mkdir(mode=0o700)
+    except FileExistsError:
+        return
+    path.chmod(mode)
 
 
 def _remove(path: Path) -> None:
